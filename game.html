@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Runner | Vinush</title>
+
+  <link rel="stylesheet" href="./styles/tailwind-output.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <script src="./scripts/game.js" defer></script>
+</head>
+
+<body class="min-h-screen bg-[#09090b] font-sans text-white">
+  <header class="border-b border-white/[0.08] bg-[#101114]">
+    <nav
+      class="mx-auto flex min-h-[60px] max-w-[1400px] items-center justify-between px-6"
+      aria-label="Game navigation"
+    >
+      <a href="./index.html" aria-label="Back to portfolio"
+        class="text-2xl font-black italic">
+        V<span class="text-sky-400">.</span>
+      </a>
+
+      <a href="./index.html"
+        class="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400 hover:text-white">
+        ← Back to portfolio
+      </a>
+    </nav>
+  </header>
+
+  <main class="mx-auto min-h-[calc(100svh_-_60px)] w-[calc(100%_-_32px)] max-w-[1200px] border-x border-white/[0.08] px-5 py-16 sm:px-10 md:py-24">
+    <section aria-labelledby="game-heading">
+      <div class="mb-10">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+          Bonus / Mini game
+        </p>
+
+        <h1 id="game-heading"
+          class="mt-4 text-5xl font-bold tracking-[-0.035em] sm:text-6xl">
+          Pixel Runner<span class="text-sky-400">.</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-8 text-zinc-400">
+          Jump over obstacles and see how far you can run.
+        </p>
+      </div>
+
+      <div class="overflow-hidden border border-white/10 bg-[#101114]">
+        <!-- Score bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+            Runner / 01
+          </p>
+
+          <div class="flex gap-6 font-mono text-xs font-bold uppercase tracking-wider">
+            <p class="text-zinc-400">
+              Score <span id="score" class="ml-2 text-white">0</span>
+            </p>
+            <p class="text-zinc-400">
+              Best <span id="best-score" class="ml-2 text-sky-400">0</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Tap or click this area to jump -->
+        <canvas
+          id="game-canvas"
+          width="960"
+          height="360"
+          role="img"
+          aria-label="Runner game. Use the Jump button, Space, or the up arrow to jump."
+          class="block h-auto w-full touch-manipulation bg-[#09090b]"
+        >
+          Your browser does not support the game canvas.
+        </canvas>
+
+        <!-- Controls -->
+        <div class="flex flex-col gap-4 border-t border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <p
+            id="game-status"
+            role="status"
+            class="font-mono text-xs leading-6 text-zinc-400"
+          >
+            Press Start to play.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="start-button" type="button"
+              class="border border-white bg-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-zinc-950 transition-colors hover:border-sky-400 hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+              Start
+            </button>
+
+            <button id="jump-button" type="button" disabled
+              class="border border-white/25 px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 disabled:cursor-not-allowed disabled:opacity-40">
+              Jump ↑
+            </button>
+
+            <button id="pause-button" type="button" disabled
+              class="border border-white/25 px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 disabled:cursor-not-allowed disabled:opacity-40">
+              Pause
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 font-mono text-xs leading-6 text-zinc-400">
+        Desktop: Space or ↑ to jump. Mobile: tap the game or use Jump.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

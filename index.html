@@ -1,14 +1,719 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="styles/tailwind-output.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+
+  <!-- icon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
   <title>Portfolio-1.0</title>
 </head>
-<body>
-  
 
-  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<body class="min-h-screen bg-[#09090b] font-sans text-white">
+  <!-- Navbar -->
+  <header class="relative z-20 border-b border-white/[0.08] bg-[#101114]">
+    <nav class="flex min-h-[52px] flex-wrap items-stretch" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="#home" aria-label="Vinush, home"
+        class="flex h-[52px] w-[68px] items-center justify-center border-r border-white/[0.08] text-2xl font-black italic text-white">
+        V<span class="text-sky-400">.</span>
+      </a>
+
+      <!-- Mobile menu button -->
+      <button id="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false"
+        aria-controls="nav-links"
+        class="ml-auto flex h-[52px] w-[54px] flex-col items-center justify-center gap-1.5 border-l border-white/[0.08] text-white focus-visible:outline-2 focus-visible:outline-sky-400 md:hidden">
+        <span class="h-px w-5 bg-current"></span>
+        <span class="h-px w-5 bg-current"></span>
+        <span class="h-px w-5 bg-current"></span>
+      </button>
+
+      <!-- Navigation links -->
+      <div id="nav-links"
+        class="hidden w-full flex-col border-t border-white/[0.08] font-mono text-[11px] font-bold uppercase tracking-widest md:flex md:w-auto md:flex-1 md:flex-row md:border-t-0">
+        <a href="#home" class="flex items-center px-5 py-4 text-zinc-400 transition-colors hover:text-white md:py-0">
+          Home
+        </a>
+
+        <a href="#about" class="flex items-center px-5 py-4 text-zinc-400 transition-colors hover:text-white md:py-0">
+          About
+        </a>
+
+        <a href="#projects"
+          class="flex items-center px-5 py-4 text-zinc-400 transition-colors hover:text-white md:py-0">
+          Projects
+        </a>
+
+        <a href="#skills" class="flex items-center px-5 py-4 text-zinc-400 transition-colors hover:text-white md:py-0">
+          Skills
+        </a>
+
+        <a href="#contact"
+          class="flex items-center border-t border-white/[0.08] px-5 py-3 text-zinc-300 md:ml-auto md:border-l md:border-t-0">
+          <span class="border border-white/25 px-4 py-2 transition-colors hover:border-sky-400 hover:text-sky-400">
+            Contact me
+          </span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Left rail: visible only above 1360px -->
+  <aside aria-label="Social links"
+    class="fixed bottom-0 left-0 top-[52px] z-10 hidden w-[max(6%,calc((100%_-_1400px)/2))] flex-col items-center justify-center gap-8 font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400 min-[1361px]:flex">
+    <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+      class="rotate-180 [writing-mode:vertical-rl] transition-colors hover:text-white">
+      GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/in/vinu5h/" target="_blank" rel="noopener noreferrer"
+      class="rotate-180 [writing-mode:vertical-rl] transition-colors hover:text-white">
+      LinkedIn
+    </a>
+
+    <button id="copy-email" type="button" data-email="ravithravinush@email.com"
+      class="rotate-180 [writing-mode:vertical-rl] transition-colors hover:text-white">
+      Copy email
+    </button>
+
+    <span id="copy-feedback" role="status" class="min-h-4 text-center text-sky-400"></span>
+  </aside>
+
+  <!-- Right rail: visible only above 1360px -->
+  <aside aria-label="Page sections"
+    class="fixed bottom-0 right-0 top-[52px] z-10 hidden w-[max(6%,calc((100%_-_1400px)/2))] items-center justify-center gap-3 px-1 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400 min-[1361px]:flex">
+    <div aria-hidden="true" class="h-36 w-px shrink-0 bg-white/15">
+      <div id="scroll-progress" class="h-full w-full origin-top scale-y-0 bg-sky-400"></div>
+    </div>
+
+    <nav aria-label="Section tracker" class="flex flex-col gap-4">
+      <a href="#home" data-tracker class="whitespace-nowrap text-sky-400" aria-current="location">
+        01 / Hero
+      </a>
+      <a href="#about" data-tracker class="whitespace-nowrap transition-colors hover:text-white">
+        02 / About
+      </a>
+      <a href="#projects" data-tracker class="whitespace-nowrap transition-colors hover:text-white">
+        03 / Projects
+      </a>
+      <a href="#skills" data-tracker class="whitespace-nowrap transition-colors hover:text-white">
+        04 / Skills
+      </a>
+      <a href="#contact" data-tracker class="whitespace-nowrap transition-colors hover:text-white">
+        05 / Contact
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main grid -->
+  <main class="mx-auto w-[calc(100%_-_32px)] max-w-[1400px] border-x border-white/[0.08] md:w-[88%]">
+    <!-- Hero -->
+    <section id="home" data-section
+      class="relative isolate flex min-h-[calc(100svh_-_52px)] flex-col items-center justify-center px-5 pb-32 pt-24 text-center">
+      <!-- Radial glow -->
+      <div aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_45%,rgba(56,189,248,0.12),transparent_60%)]">
+      </div>
+
+      <!-- Grid texture -->
+      <div aria-hidden="true"
+        class="pointer-events-none absolute inset-0 -z-10 opacity-[0.05] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:64px_64px]">
+      </div>
+
+      <!-- Crosshairs -->
+      <span aria-hidden="true" class="absolute -left-[5px] -top-[10px] font-mono text-sm text-zinc-500">+</span>
+      <span aria-hidden="true" class="absolute -right-[5px] -top-[10px] font-mono text-sm text-zinc-500">+</span>
+
+      <!-- Status badge -->
+      <!-- Status badge -->
+      <div class="mb-8 inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] px-4 py-2">
+        <span aria-hidden="true" class="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.7)]"></span>
+
+        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-300 sm:text-xs">
+          A software engineering student... · Sri Lanka
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="max-w-5xl text-5xl font-bold leading-[1.12] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-8xl">
+        <span class="block text-white">
+          Hi, I'm <span class="text-sky-400">Vinush</span>.
+        </span>
+
+
+        <span class="block mt-1">
+          Full-stack developer & UI builder.<span class="text-sky-400">.</span>
+        </span>
+      </h1>
+
+      </h1>
+
+      <p class="mt-8 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+        A software engineering student exploring web development and UI/UX.
+        I enjoy turning ideas into clean, thoughtful digital experiences.
+      </p>
+
+      <!-- Buttons -->
+      <div class="mt-10 flex w-full max-w-sm flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+        <a href="#projects"
+          class="group inline-flex min-h-[52px] items-center justify-center gap-3 border border-white bg-white px-7 py-4 font-mono text-xs font-bold uppercase tracking-widest text-zinc-950 transition-colors hover:border-sky-400 hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+          View my projects
+          <span aria-hidden="true"
+            class="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            ↗
+          </span>
+        </a>
+
+        <a href="#contact"
+          class="inline-flex min-h-[52px] items-center justify-center gap-3 border border-white/30 px-7 py-4 font-mono text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-sky-400 hover:bg-sky-400/5 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+          Contact me
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="./game.html"
+          class="group inline-flex min-h-[52px] items-center justify-center gap-3 border border-white/20 px-7 py-4 font-mono text-xs font-bold uppercase tracking-widest text-zinc-300 transition-colors hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+          <span aria-hidden="true">✦</span>
+          Play mini game
+          <span aria-hidden="true"
+            class="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
+            →
+          </span>
+        </a>
+      </div>
+
+      <!-- Scroll cue -->
+      <a href="#about"
+        class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-zinc-400 transition-colors hover:text-white">
+        Scroll
+        <span aria-hidden="true" class="h-8 w-px bg-gradient-to-b from-sky-400 to-transparent"></span>
+      </a>
+    </section>
+
+    <!-- Keep or add your other sections here -->
+    <section id="about" data-section class="border-t border-white/[0.08] px-6 py-24 md:px-12 lg:px-20">
+      <!-- Section heading -->
+      <div class="mb-12">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+          02 / About
+        </p>
+
+        <h2 class="mt-4 text-4xl font-bold tracking-[-0.035em] text-white sm:text-5xl">
+          A little about me<span class="text-sky-400">.</span>
+        </h2>
+      </div>
+
+      <!-- About content -->
+      <div class="grid gap-12 md:grid-cols-2 md:gap-16">
+        <!-- Introduction -->
+        <div>
+          <p class="text-lg leading-relaxed text-zinc-200 sm:text-xl">
+            Hi, I'm Vinush Ravithra, a software engineering student based in
+            Sri Lanka.
+          </p>
+
+          <p class="mt-6 text-base leading-8 text-zinc-400">
+            I study at the Institute of Computer Engineering Technology, where
+            I'm developing my skills in software and web development.
+          </p>
+
+          <p class="mt-6 text-base leading-8 text-zinc-400">
+            I enjoy exploring the space between technology and creativity, from
+            building web interfaces to learning about UI/UX design. Through
+            hands-on projects, I'm improving my skills and learning how to turn
+            ideas into useful digital experiences.
+          </p>
+
+          <p class="mt-6 text-base leading-8 text-zinc-400">
+            Outside coding, I enjoy music, games, anime, and movies.
+          </p>
+
+          <!-- Social links -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-zinc-200 transition-colors hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/vinu5h/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 border border-white/20 px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-zinc-200 transition-colors hover:border-sky-400 hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+              LinkedIn
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Details panel -->
+        <div class="h-fit border border-white/10 bg-[#101114]">
+          <div class="border-b border-white/10 px-6 py-4">
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+              What I'm exploring / 01
+            </p>
+          </div>
+
+          <div class="divide-y divide-white/10">
+            <!-- Development -->
+            <div class="px-6 py-5">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+                Development
+              </h3>
+
+              <p class="mt-3 text-sm leading-7 text-zinc-300">
+                Java, HTML, CSS, JavaScript, and MySQL
+              </p>
+            </div>
+
+            <!-- Tools -->
+            <div class="px-6 py-5">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+                Tools
+              </h3>
+
+              <p class="mt-3 text-sm leading-7 text-zinc-300">
+                Git, GitHub, and Visual Studio Code
+              </p>
+            </div>
+
+            <!-- Design -->
+            <div class="px-6 py-5">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+                Design
+              </h3>
+
+              <p class="mt-3 text-sm leading-7 text-zinc-300">
+                Learning UI/UX design
+              </p>
+            </div>
+
+            <!-- Interests -->
+            <div class="px-6 py-5">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+                Interests
+              </h3>
+
+              <p class="mt-3 text-sm leading-7 text-zinc-300">
+                Music, games, anime, and movies
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-section class="border-t border-white/[0.08] px-6 py-24 md:px-12 lg:px-20">
+      <!-- Section heading -->
+      <div class="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+            03 / Projects
+          </p>
+
+          <h2 class="mt-4 text-4xl font-bold tracking-[-0.035em] text-white sm:text-5xl">
+            Selected work<span class="text-sky-400">.</span>
+          </h2>
+        </div>
+
+        <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+          class="group inline-flex w-fit items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-zinc-400 transition-colors hover:text-white">
+          View GitHub
+          <span aria-hidden="true"
+            class="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+            ↗
+          </span>
+        </a>
+      </div>
+
+      <!-- Project cards -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <article
+          class="group flex flex-col border border-white/10 bg-[#101114] transition-colors duration-300 hover:border-sky-400/50">
+          <!-- Replace this placeholder with a project screenshot later -->
+          <div
+            class="flex aspect-[16/10] items-center justify-center border-b border-white/10 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.1),transparent_65%)]">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-500">
+              Project preview / 01
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-400">
+                  01 / Featured project
+                </p>
+
+                <h3 class="mt-3 text-2xl font-semibold tracking-tight text-white">
+                  Project Name
+                </h3>
+              </div>
+
+              <span aria-hidden="true" class="font-mono text-xs text-zinc-500">
+                01
+              </span>
+            </div>
+
+            <p class="mt-4 flex-1 text-sm leading-7 text-zinc-400">
+              Write a short description explaining what this project does and
+              the problem it solves.
+            </p>
+
+            <!-- Technology tags -->
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                HTML
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                Tailwind CSS
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                JavaScript
+              </li>
+            </ul>
+
+            <div class="mt-8 flex flex-wrap gap-6 border-t border-white/10 pt-5">
+              <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-bold uppercase tracking-widest text-zinc-300 transition-colors hover:text-sky-400">
+                View code ↗
+              </a>
+
+              <!-- Add a live demo link here when your project is deployed -->
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article
+          class="group flex flex-col border border-white/10 bg-[#101114] transition-colors duration-300 hover:border-sky-400/50">
+          <div
+            class="flex aspect-[16/10] items-center justify-center border-b border-white/10 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.1),transparent_65%)]">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-500">
+              Project preview / 02
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-400">
+                  02 / Featured project
+                </p>
+
+                <h3 class="mt-3 text-2xl font-semibold tracking-tight text-white">
+                  Project Name
+                </h3>
+              </div>
+
+              <span aria-hidden="true" class="font-mono text-xs text-zinc-500">
+                02
+              </span>
+            </div>
+
+            <p class="mt-4 flex-1 text-sm leading-7 text-zinc-400">
+              Describe your second project here. Mention what you built and
+              what makes it useful.
+            </p>
+
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                HTML
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                CSS
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                JavaScript
+              </li>
+            </ul>
+
+            <div class="mt-8 flex flex-wrap gap-6 border-t border-white/10 pt-5">
+              <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-bold uppercase tracking-widest text-zinc-300 transition-colors hover:text-sky-400">
+                View code ↗
+              </a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article
+          class="group flex flex-col border border-white/10 bg-[#101114] transition-colors duration-300 hover:border-sky-400/50">
+          <div
+            class="flex aspect-[16/10] items-center justify-center border-b border-white/10 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.1),transparent_65%)]">
+            <span class="font-mono text-xs uppercase tracking-widest text-zinc-500">
+              Project preview / 03
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-sky-400">
+                  03 / Featured project
+                </p>
+
+                <h3 class="mt-3 text-2xl font-semibold tracking-tight text-white">
+                  Project Name
+                </h3>
+              </div>
+
+              <span aria-hidden="true" class="font-mono text-xs text-zinc-500">
+                03
+              </span>
+            </div>
+
+            <p class="mt-4 flex-1 text-sm leading-7 text-zinc-400">
+              Describe your third project here. Explain what you built and
+              what it helps users do.
+            </p>
+
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                HTML
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                CSS
+              </li>
+              <li
+                class="border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                JavaScript
+              </li>
+            </ul>
+
+            <div class="mt-8 flex flex-wrap gap-6 border-t border-white/10 pt-5">
+              <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-bold uppercase tracking-widest text-zinc-300 transition-colors hover:text-sky-400">
+                View code ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills" data-section class="border-t border-white/[0.08] px-6 py-24 md:px-12 lg:px-20">
+      <!-- Section heading -->
+      <div class="mb-12">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+          04 / Skills
+        </p>
+
+        <h2 class="mt-4 text-4xl font-bold tracking-[-0.035em] text-white sm:text-5xl">
+          My toolkit<span class="text-sky-400">.</span>
+        </h2>
+
+        <p class="mt-5 max-w-xl text-base leading-7 text-zinc-400">
+          The technologies and tools I use and continue to explore through
+          learning and building projects.
+        </p>
+      </div>
+
+      <!-- Skill cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Frontend -->
+        <article class="border border-white/10 bg-[#101114] p-6 transition-colors duration-300 hover:border-sky-400/50">
+          <span class="font-mono text-xs text-zinc-500">01 / FRONTEND</span>
+
+          <h3 class="mt-6 text-xl font-semibold text-white">
+            Web interfaces
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-zinc-400">
+            Building responsive pages and interactive experiences.
+          </p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Frontend skills">
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              HTML
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              CSS
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              JavaScript
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              Tailwind CSS
+            </li>
+          </ul>
+        </article>
+
+        <!-- Programming and databases -->
+        <article class="border border-white/10 bg-[#101114] p-6 transition-colors duration-300 hover:border-sky-400/50">
+          <span class="font-mono text-xs text-zinc-500">02 / DEVELOPMENT</span>
+
+          <h3 class="mt-6 text-xl font-semibold text-white">
+            Code &amp; data
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-zinc-400">
+            Exploring programming concepts and working with data.
+          </p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Programming and database skills">
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              Java
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              MySQL
+            </li>
+          </ul>
+        </article>
+
+        <!-- Tools -->
+        <article class="border border-white/10 bg-[#101114] p-6 transition-colors duration-300 hover:border-sky-400/50">
+          <span class="font-mono text-xs text-zinc-500">03 / TOOLS</span>
+
+          <h3 class="mt-6 text-xl font-semibold text-white">
+            My workflow
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-zinc-400">
+            Tools I use to write code and manage my projects.
+          </p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Development tools">
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              Git
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              GitHub
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              VS Code
+            </li>
+          </ul>
+        </article>
+
+        <!-- Design -->
+        <article class="border border-white/10 bg-[#101114] p-6 transition-colors duration-300 hover:border-sky-400/50">
+          <span class="font-mono text-xs text-zinc-500">04 / DESIGN</span>
+
+          <h3 class="mt-6 text-xl font-semibold text-white">
+            UI &amp; UX
+          </h3>
+
+          <p class="mt-3 text-sm leading-6 text-zinc-400">
+            Learning to create clear and thoughtful user experiences.
+          </p>
+
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Design interests">
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              UI Design
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              UX Fundamentals
+            </li>
+            <li class="border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-300">
+              Responsive Design
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" data-section class="border-t border-white/[0.08] px-6 py-24 md:px-12 lg:px-20">
+      <!-- Section heading -->
+      <div class="mb-12">
+        <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+          05 / Contact
+        </p>
+
+        <h2 class="mt-4 text-4xl font-bold tracking-[-0.035em] text-white sm:text-5xl">
+          Let's connect<span class="text-sky-400">.</span>
+        </h2>
+
+        <p class="mt-5 max-w-xl text-base leading-8 text-zinc-400">
+          Have a question, an idea, or a project you'd like to talk about?
+          Feel free to reach out. I'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- Email card -->
+        <div class="flex flex-col justify-between border border-white/10 bg-[#101114] p-6 sm:p-8">
+          <div>
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+              01 / Email
+            </p>
+
+            <h3 class="mt-5 text-2xl font-semibold tracking-tight text-white">
+              Send me a message
+            </h3>
+
+            <p class="mt-3 text-sm leading-7 text-zinc-400">
+              The easiest way to get in touch is through email.
+            </p>
+          </div>
+
+          <a href="mailto:ravithravinush@gmail.com"
+            class="group mt-8 inline-flex w-fit items-center gap-3 border border-white bg-white px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest text-zinc-950 transition-colors hover:border-sky-400 hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400">
+            Email me
+            <span aria-hidden="true"
+              class="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+              ↗
+            </span>
+          </a>
+        </div>
+
+        <!-- Social links card -->
+        <div class="border border-white/10 bg-[#101114] p-6 sm:p-8">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-sky-400">
+            02 / Socials
+          </p>
+
+          <h3 class="mt-5 text-2xl font-semibold tracking-tight text-white">
+            Find me online
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-zinc-400">
+            Explore my work or connect with me on social media.
+          </p>
+
+          <div class="mt-8 border-t border-white/10">
+            <a href="https://github.com/ViNU5H" target="_blank" rel="noopener noreferrer"
+              class="group flex items-center justify-between border-b border-white/10 py-4 text-sm text-zinc-300 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest">
+                GitHub
+              </span>
+              <span aria-hidden="true"
+                class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/vinu5h/" target="_blank" rel="noopener noreferrer"
+              class="group flex items-center justify-between border-b border-white/10 py-4 text-sm text-zinc-300 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400">
+              <span class="font-mono text-xs font-bold uppercase tracking-widest">
+                LinkedIn
+              </span>
+              <span aria-hidden="true"
+                class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="scripts/app.js"></script>
 </body>
+
 </html>
