@@ -188,7 +188,7 @@ function drawBackground() {
   for (let x = -groundOffset; x < WIDTH; x += 90) {
     ctx.fillRect(x, GROUND + 20, 35, 2);
   }
-}
+
 
 function drawPlayer() {
   if (avatarLoaded) {
